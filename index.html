@@ -1,0 +1,125 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Travelly</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+  <div class="header">
+    <span class="logo">Travelly</span>
+    <nav>
+      <button id="nav-home" class="active" onclick="goTo('home')">Home</button>
+      <button id="nav-explore" onclick="goTo('explore')">Explore</button>
+      <button id="nav-wishlist" onclick="goTo('wishlist')">My Wishlist (<span id="wish-count">0</span>)</button>
+      <button id="nav-trips" onclick="goTo('trips')">My Trips</button>
+    </nav>
+  </div>
+
+  <div id="home" class="page">
+
+    <div class="hero">
+      <h1>The world is waiting for you.</h1>
+      <p>Discover beautiful destinations, explore new places, and start planning your next unforgettable adventure.</p>
+
+      <form id="hero-form" onsubmit="heroSearch(event)">
+        <input type="text" id="hero-input" placeholder="Search for a country">
+        <button type="submit">Search</button>
+      </form>
+
+      <div class="hero-buttons">
+        <button onclick="goTo('explore')">Explore Destinations</button>
+      </div>
+    </div>
+
+    <div class="content">
+      <h2>Places Worth Discovering</h2>
+      <div class="grid" id="popular-grid">
+        <p>Loading...</p>
+      </div>
+    </div>
+
+  </div>
+
+  <div id="explore" class="page" hidden>
+    <div class="content">
+      <h2>Explore</h2>
+
+      <div class="filters">
+        <input type="text" id="search" placeholder="Search by country or capital" oninput="showExplore()">
+
+        <select id="continent" onchange="showExplore()">
+          <option value="">All continents</option>
+          <option>Africa</option>
+          <option>Asia</option>
+          <option>Europe</option>
+          <option>North America</option>
+          <option>South America</option>
+          <option>Oceania</option>
+        </select>
+
+        <button onclick="clearFilters()">Clear</button>
+      </div>
+
+      <p id="explore-note"></p>
+      <div class="grid" id="explore-grid"></div>
+    </div>
+  </div>
+
+  <div id="wishlist" class="page" hidden>
+    <div class="content">
+      <h2>My Dream Destinations</h2>
+      <div class="grid" id="wishlist-grid"></div>
+
+      <div id="wishlist-empty" class="empty">
+        <h3>Your next adventure starts with a dream.</h3>
+        <p>You haven't saved any destinations yet. Explore the world and start building your dream travel list.</p>
+        <button onclick="goTo('explore')">Explore</button>
+      </div>
+    </div>
+  </div>
+
+  <div id="trips" class="page" hidden>
+    <div class="content">
+      <h2>My Trips</h2>
+      <button onclick="openTripForm('')">+ Create New Trip</button>
+      <div class="grid" id="trips-grid"></div>
+      <p id="trips-empty">No trips yet. Create your first one!</p>
+    </div>
+  </div>
+
+  <dialog id="details-dialog">
+    <div id="details-content"></div>
+  </dialog>
+
+  <dialog id="trip-dialog">
+    <h2>Create a new trip</h2>
+
+    <form id="trip-form" onsubmit="saveTrip(event)">
+      <label for="trip-name">Trip name</label>
+      <input type="text" id="trip-name">
+
+      <label for="trip-country">Destination</label>
+      <select id="trip-country"></select>
+
+      <label for="trip-start">Departure date</label>
+      <input type="date" id="trip-start">
+
+      <label for="trip-end">Return date</label>
+      <input type="date" id="trip-end">
+
+      <label for="trip-notes">Notes (optional)</label>
+      <textarea id="trip-notes" rows="3"></textarea>
+
+      <p id="trip-error" class="error"></p>
+      <button type="submit">Save trip</button>
+      <button type="button" onclick="closeDialog('trip-dialog')">Cancel</button>
+    </form>
+  </dialog>
+
+
+  <script src="script.js"></script>
+</body>
+</html>
